@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Series, useCurrentFrame} from 'remotion';
-import {Background, Badge, FONT, Hook, Outro, POS, PosKey, ProgressBar} from './theme';
+import {Music, Sfx, Background, Badge, FONT, Hook, Outro, POS, PosKey, ProgressBar} from './theme';
 
 const SENTENCE: {w: string; pos: PosKey | null}[] = [
 	{w: 'Wow!', pos: 'interjection'},
@@ -24,6 +24,7 @@ const Step: React.FC<{active: PosKey; done: PosKey[]}> = ({active, done}) => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 70, gap: 90}}>
+			<Sfx name="whoosh" />
 			<Badge pos={active} />
 			<div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 30px', maxWidth: 940}}>
 				{SENTENCE.map((t, i) => {
@@ -58,6 +59,7 @@ const Step: React.FC<{active: PosKey; done: PosKey[]}> = ({active, done}) => {
 export const EightParts: React.FC = () => (
 	<AbsoluteFill>
 		<Background />
+		<Music />
 		<Series>
 			<Series.Sequence durationInFrames={HOOK}>
 				<Hook lines={['8 parts', 'of speech.', '30 seconds.']} accent="#2EE6A6" />

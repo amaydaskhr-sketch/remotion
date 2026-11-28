@@ -1,6 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Series, interpolate, useCurrentFrame} from 'remotion';
-import {Background, Badge, FONT, Hook, Outro, POS, Pop, PosKey, ProgressBar} from './theme';
+import {AbsoluteFill, Sequence, Series, interpolate, useCurrentFrame} from 'remotion';
+import {Music, Sfx, Background, Badge, FONT, Hook, Outro, POS, Pop, PosKey, ProgressBar} from './theme';
 
 type Job = {tokens: string[]; target: number; pos: PosKey};
 const WORDS: {word: string; jobs: Job[]}[] = [
@@ -41,6 +41,7 @@ const JobView: React.FC<{word: string; job: Job; index: number}> = ({word, job, 
 	const glow = interpolate(f, [28, 40], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	return (
 		<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 70, gap: 80}}>
+			<Sfx name="whoosh" />
 			<div style={{fontFamily: FONT, fontWeight: 900, fontSize: 70, color: '#ffffff88', letterSpacing: 10}}>
 				“{word.toUpperCase()}” · JOB {index + 1}/3
 			</div>
@@ -67,7 +68,11 @@ const JobView: React.FC<{word: string; job: Job; index: number}> = ({word, job, 
 					);
 				})}
 			</div>
-			<div style={{height: 130}}>{reveal && <Badge pos={job.pos} delay={0} />}</div>
+			<div style={{height: 130}}>{reveal && (
+				<Sequence from={28} layout="none">
+					<Badge pos={job.pos} />
+				</Sequence>
+			)}</div>
 		</AbsoluteFill>
 	);
 };
@@ -75,6 +80,7 @@ const JobView: React.FC<{word: string; job: Job; index: number}> = ({word, job, 
 export const OneWordThreeJobs: React.FC = () => (
 	<AbsoluteFill>
 		<Background />
+		<Music />
 		<Series>
 			<Series.Sequence durationInFrames={HOOK}>
 				<Hook lines={['One word.', '3 jobs.', 'Spot them.']} accent="#FFB020" />

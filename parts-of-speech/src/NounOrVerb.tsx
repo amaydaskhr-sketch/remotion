@@ -1,6 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Series, interpolate, useCurrentFrame} from 'remotion';
-import {Background, Badge, FONT, Hook, Outro, POS, PosKey, ProgressBar} from './theme';
+import {AbsoluteFill, Sequence, Series, interpolate, useCurrentFrame} from 'remotion';
+import {Music, Sfx, Background, Badge, FONT, Hook, Outro, POS, PosKey, ProgressBar} from './theme';
 
 const QS: {tokens: string[]; target: number; pos: PosKey}[] = [
 	{tokens: ['Drink', 'more', 'water.'], target: 2, pos: 'noun'},
@@ -25,6 +25,8 @@ const Question: React.FC<{q: (typeof QS)[number]; n: number}> = ({q, n}) => {
 	const color = POS[q.pos].color;
 	return (
 		<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 70, gap: 70}}>
+			<Sfx name="whoosh" />
+			{[0, 18, 36].map((t) => <Sfx key={t} name="tick" at={t} volume={0.5} />)}
 			<div style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, color: '#ffffff88', letterSpacing: 8}}>
 				QUESTION {n}/{QS.length}
 			</div>
@@ -57,7 +59,9 @@ const Question: React.FC<{q: (typeof QS)[number]; n: number}> = ({q, n}) => {
 					</div>
 				) : (
 					<div style={{display: 'flex', justifyContent: 'center'}}>
-						<Badge pos={q.pos} />
+						<Sequence from={REVEAL} layout="none">
+							<Badge pos={q.pos} />
+						</Sequence>
 					</div>
 				)}
 			</div>
@@ -71,6 +75,7 @@ const Question: React.FC<{q: (typeof QS)[number]; n: number}> = ({q, n}) => {
 export const NounOrVerb: React.FC = () => (
 	<AbsoluteFill>
 		<Background />
+		<Music />
 		<Series>
 			<Series.Sequence durationInFrames={HOOK}>
 				<Hook lines={['Noun or verb?', '3-sec', 'challenge']} accent="#FF4D6D" />

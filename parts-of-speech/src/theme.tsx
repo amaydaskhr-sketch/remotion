@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 
 export const POS = {
 	noun: {label: 'NOUN', color: '#4F8CFF'},
@@ -12,6 +12,13 @@ export const POS = {
 	interjection: {label: 'INTERJECTION', color: '#FF5CC8'},
 } as const;
 export type PosKey = keyof typeof POS;
+
+export const Sfx: React.FC<{name: string; at?: number; volume?: number}> = ({name, at = 0, volume = 0.8}) => (
+	<Sequence from={at} layout="none">
+		<Audio src={staticFile(`${name}.wav`)} volume={volume} />
+	</Sequence>
+);
+export const Music: React.FC = () => <Audio src={staticFile('bg.wav')} volume={0.2} loop />;
 
 export const FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
 
@@ -43,6 +50,7 @@ export const Pop: React.FC<{children: React.ReactNode; delay?: number; style?: R
 
 export const Badge: React.FC<{pos: PosKey; delay?: number; size?: number}> = ({pos, delay = 0, size = 64}) => (
 	<Pop delay={delay}>
+		<Sfx name="ding" at={delay} />
 		<div
 			style={{
 				fontFamily: FONT,
@@ -64,6 +72,7 @@ export const Badge: React.FC<{pos: PosKey; delay?: number; size?: number}> = ({p
 // Title shown in the hook (first ~2s) and a safe-zone footer
 export const Hook: React.FC<{lines: string[]; accent: string}> = ({lines, accent}) => (
 	<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 80}}>
+		{lines.map((_, i) => <Sfx key={`s${i}`} name="pop" at={i * 6} />)}
 		{lines.map((l, i) => (
 			<Pop key={i} delay={i * 6}>
 				<div
@@ -86,6 +95,7 @@ export const Hook: React.FC<{lines: string[]; accent: string}> = ({lines, accent
 
 export const Outro: React.FC<{title: string; sub: string}> = ({title, sub}) => (
 	<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', gap: 30, padding: 80}}>
+		<Sfx name="whoosh" />
 		<Pop>
 			<div style={{fontFamily: FONT, fontWeight: 900, fontSize: 110, color: 'white', textAlign: 'center'}}>{title}</div>
 		</Pop>
